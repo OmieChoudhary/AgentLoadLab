@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "seed": 71,
+  "workflow": {
+    "workflow_id": "engineering-agent",
+    "version": "v1",
+    "entry_node": "intake",
+    "nodes": [
+      {
+        "node_id": "intake",
+        "kind": "tool",
+        "depends_on": [],
+        "service": "intake"
+      },
+      {
+        "node_id": "metadata",
+        "kind": "tool",
+        "depends_on": [
+          "intake"
+        ],
+        "service": "metadata"
+      },
+      {
+        "node_id": "context",
+        "kind": "tool",
+        "depends_on": [
+          "intake"
+        ],
+        "service": "context"
+      },
+      {
+        "node_id": "plan",
+        "kind": "llm",
+        "depends_on": [
+          "metadata",
+          "context"
+        ],
+        "service": "inference"
+      },
+      {
+        "node_id": "generate",
+        "kind": "llm",
+        "depends_on": [
+          "plan"
+        ],
+        "service": "inference"
+      },
+      {
+        "node_id": "test",
+        "kind": "tool",
+        "depends_on": [
+          "generate"
+        ],
+        "service": "test-runner"
+      },
+      {
+        "node_id": "revise",
+        "kind": "llm",
+        "depends_on": [
+          "test"
+        ],
+        "service": "inference",
+        "branch_rule": "selected"
+      },
+      {
+        "node_id": "verification",
+        "kind": "tool",
+        "depends_on": [
+          "test",
+          "revise"
+        ],
+        "service": "verification"
+      },
+      {
+        "node_id": "complete",
+        "kind": "verify",
+        "depends_on": [
+          "verification"
+        ]
+      }
+    ]
+  },
+  "simulation": {
+    "backend_id": "engineering-tools",
+    "services": [
+      {
+        "service_id": "intake",
+        "worker_count": 8,
+        "service_time_ms": 3
+      },
+      {
+        "service_id": "metadata",
+        "worker_count": 2,
+        "service_time_ms": 8,
+        "shared_pool": "shared-tools"
+      },
+      {
+        "service_id": "context",
+        "worker_count": 2,
+        "service_time_ms": 11,
+        "shared_pool": "shared-tools"
+      },
+      {
+        "service_id": "inference",
+        "worker_count": 8,
+        "service_time_ms": 16
+      },
+      {
+        "service_id": "test-runner",
+        "worker_count": 3,
+        "service_time_ms": 16
+      },
+      {
+        "service_id": "verification",
+        "worker_count": 8,
+        "service_time_ms": 5
+      }
+    ],
+    "limits": {
+      "max_agents": 32,
+      "max_requests": 64
+    }
+  },
+  "slo": {
+    "latency_limit_ms": 1000,
+    "error_rate_limit": 1,
+    "quality_floor": 0
+  }
+}

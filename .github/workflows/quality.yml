@@ -1,0 +1,42 @@
+name: Quality
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  local-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.12'
+          version: "0.11.26"
+      - run: uv sync --locked
+      - run: uv run --offline pytest
+      - run: uv run --offline ruff check .
+      - run: uv run --offline ruff format --check .
+      - run: uv run --offline mypy src
+      - run: uv run --offline agentloadlab --help && uv run --offline agentloadlab --version
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck && npm run lint && npm test && npm run build
+        working-directory: frontend
+      - run: node scripts/build-notices.mjs && git diff --exit-code -- ../src/agentloadlab/dashboard_data/THIRD_PARTY_LICENSES.txt
+        working-directory: frontend
+      - run: npm exec -- playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:browser
+        working-directory: frontend
+        env:
+          AGENTLOADLAB_BROWSER: default

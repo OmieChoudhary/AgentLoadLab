@@ -1,0 +1,44 @@
+[
+  {
+    "service": "auth",
+    "workers": 4,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  },
+  {
+    "service": "docs",
+    "workers": 4,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  },
+  {
+    "service": "erp",
+    "workers": 1,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  },
+  {
+    "service": "db",
+    "workers": 4,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  },
+  {
+    "service": "crm",
+    "workers": 4,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  },
+  {
+    "service": "api",
+    "workers": 4,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  },
+  {
+    "service": "llm",
+    "workers": 4,
+    "holding_time_ns": 10000000,
+    "source": "operator_declaration"
+  }
+]

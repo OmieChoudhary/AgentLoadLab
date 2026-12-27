@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "method": "factorial",
+  "factors": [
+    {"key":"database","target":"db","kind":"workers","unit":"workers","values":[1,4],"assumption":"Test two database permit counts."},
+    {"key":"enterprise","target":"erp","kind":"workers","unit":"workers","values":[1,4],"assumption":"Test two ERP worker counts."}
+  ]
+}

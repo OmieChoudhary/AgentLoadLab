@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "protocol_digest": "11d02d741f4ef9609f96d024556439657aff9edd8db28fa3f4480837f630bc24",
+  "implementation_revision": "932491badd320e2c8c971a6f5a00444b032972d3",
+  "approval_record": "owner-chat-agent-workflow-generalization-v1-approved",
+  "benchmark_manifest_digest": "54ce1121505e9d6b70224c6eee73c400f77d52c3227c60ebf48a2769b6614042",
+  "analysis_revision": "2fbb80c21b3b890f3f6bfbf8d418f68ddf38e3f9",
+  "approved": [
+    "design",
+    "measurement",
+    "information",
+    "slo",
+    "acceptance",
+    "operations"
+  ]
+}

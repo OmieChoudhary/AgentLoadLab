@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "version": "agent-workflow-generalization-v1",
+  "status": "draft",
+  "implementation_revision": "932491badd320e2c8c971a6f5a00444b032972d3",
+  "topologies": [
+    {
+      "identity": "support-retrieval",
+      "digest": "facbc563a224d2ee929767b895ba8aecb90c1f786701e3b2377c44cec248d799"
+    },
+    {
+      "identity": "support-api",
+      "digest": "0bed5082195db9433e719e2722e61674e32a516935338c0016629c319734b272"
+    },
+    {
+      "identity": "engineering-inference",
+      "digest": "20a32581d93a5d735400a1249ea0c4b6437e87ab21328b9dd1f066ec0b528f71"
+    },
+    {
+      "identity": "engineering-tools",
+      "digest": "4aee316c0dde867c88fcaa2dd560ac9691721df3fe7f0bd968c357ac393929e6"
+    }
+  ],
+  "design": {
+    "calibration_batches": 3,
+    "reference_repetitions": 3,
+    "operating_points": [
+      2,
+      4,
+      8,
+      16,
+      24,
+      32
+    ],
+    "calibration_concurrency": 1,
+    "calibration_sizes": [
+      25
+    ],
+    "fixture_cap": 32
+  },
+  "measurement": {
+    "duration_s": 5,
+    "warmup_s": 0,
+    "drain_s": 1,
+    "attempt_deadline_ms": 1000,
+    "setup_allowance_s": 1,
+    "hard_wall_s": 12,
+    "lag_review_ms": 50
+  },
+  "slo": null,
+  "acceptance": null,
+  "budget": {
+    "max_reference_runs": 72,
+    "max_predictions": 240,
+    "max_collection_s": 900,
+    "max_compressed_bytes": 1000000000,
+    "fixture_bytes_per_run": 8000000,
+    "prediction_bytes_per_query": 200000,
+    "report_bytes": 50000000,
+    "max_events_per_realization": 30000,
+    "max_offers_per_realization": 1500,
+    "max_total_events": 100000000,
+    "max_total_offers": 5000000
+  },
+  "seed_root": 701253907,
+  "monte_carlo_repetitions": 10,
+  "outstanding_approvals": [
+    "design",
+    "measurement",
+    "information",
+    "slo",
+    "acceptance",
+    "operations"
+  ],
+  "workflow": "multiple",
+  "workflow_families": {
+    "support-retrieval": "support-rag",
+    "support-api": "support-rag",
+    "engineering-inference": "engineering-agent",
+    "engineering-tools": "engineering-agent"
+  },
+  "estimators": [
+    "B0",
+    "B3",
+    "B4"
+  ],
+  "secondary_metrics": [
+    "mean_latency_ae",
+    "p95_latency_ae"
+  ]
+}

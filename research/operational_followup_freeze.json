@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "protocol_digest": "cec5a3fb28e066b1619ec391c71aa85855ee59695f9a2b7331c19f7ee5cbea3f",
+  "implementation_revision": "047c0fd7ddbbaa639b14df56b55db03206e79605",
+  "approval_record": "owner-chat-operational-followup-approved",
+  "benchmark_manifest_digest": "fe850be3a36c8ee9706da0e55f34031cb288b4bf9cdbdd9b6f12b2ddbf628ee4",
+  "analysis_revision": "baa4027f791b3193d338ea72d22b80039e2c8bd4",
+  "approved": [
+    "design",
+    "measurement",
+    "information",
+    "slo",
+    "acceptance",
+    "operations"
+  ]
+}

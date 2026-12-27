@@ -1,0 +1,15 @@
+{
+  "slo": {
+    "latency_percentile": 0.95,
+    "latency_limit_ms": 100,
+    "error_rate_limit": 0.05,
+    "quality_floor": 0
+  },
+  "timeout_limit": 0.05,
+  "admission_rejection_limit": 0.05,
+  "min_window_ns": 100000000,
+  "min_completed": 1,
+  "min_repetitions": 1,
+  "max_backlog_growth_per_s": null,
+  "violation_probability": 0.05
+}

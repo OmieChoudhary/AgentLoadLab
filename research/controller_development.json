@@ -1,0 +1,331 @@
+{
+  "study": "controller-local-regime-shift-v1",
+  "mode": "development",
+  "manifest_digest": "2a1e19f4a8768f48030b4cb0da0357ab05355ee92ffbf607f733e6c849a838e5",
+  "slots": 16,
+  "fixture_seconds": 19.261420000000005,
+  "raw_bytes": 7637033,
+  "compressed_bytes": 820866,
+  "trajectories": [
+    {
+      "policy": "C0",
+      "topology": "support-api",
+      "block": 1,
+      "metrics": {
+        "schema_version": "1.0",
+        "windows": 3,
+        "measured_windows": 3,
+        "successful_work": 148,
+        "throughput_per_s": 75.8974358974359,
+        "slo_evaluable_windows": 3,
+        "violation_windows": 1,
+        "violation_window_seconds": 0.65,
+        "predicted_passes_evaluable": 0,
+        "false_safe": 0,
+        "false_safe_rate": null,
+        "decisions": 3,
+        "abstentions": 0,
+        "decision_coverage": 1.0,
+        "scale_actions": 0,
+        "applied_scale_actions": 0,
+        "reversals": 0,
+        "observed_action_reversals": 0,
+        "recovery_seconds": [
+          1.694893125
+        ],
+        "average_concurrency": 8.0,
+        "peak_concurrency": 8,
+        "forecast_queries": 0,
+        "forecast_seconds": 0.0,
+        "decision_seconds": 0.0006531260150950402,
+        "throughput_regret": null,
+        "unnecessary_scale_down": null
+      },
+      "decisions": [
+        {
+          "condition": "nominal",
+          "current": 8,
+          "proposed": 8,
+          "action": "HOLD",
+          "reasons": [
+            "fixed_target"
+          ]
+        },
+        {
+          "condition": "reduced",
+          "current": 8,
+          "proposed": 8,
+          "action": "HOLD",
+          "reasons": [
+            "fixed_target"
+          ]
+        },
+        {
+          "condition": "restored",
+          "current": 8,
+          "proposed": 8,
+          "action": "HOLD",
+          "reasons": [
+            "fixed_target"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": "C1",
+      "topology": "support-api",
+      "block": 1,
+      "metrics": {
+        "schema_version": "1.0",
+        "windows": 3,
+        "measured_windows": 3,
+        "successful_work": 145,
+        "throughput_per_s": 74.35897435897436,
+        "slo_evaluable_windows": 3,
+        "violation_windows": 1,
+        "violation_window_seconds": 0.65,
+        "predicted_passes_evaluable": 0,
+        "false_safe": 0,
+        "false_safe_rate": null,
+        "decisions": 3,
+        "abstentions": 0,
+        "decision_coverage": 1.0,
+        "scale_actions": 2,
+        "applied_scale_actions": 2,
+        "reversals": 1,
+        "observed_action_reversals": 1,
+        "recovery_seconds": [
+          1.719867375
+        ],
+        "average_concurrency": 9.333333333333334,
+        "peak_concurrency": 12,
+        "forecast_queries": 0,
+        "forecast_seconds": 0.0,
+        "decision_seconds": 0.0006537489825859666,
+        "throughput_regret": null,
+        "unnecessary_scale_down": null
+      },
+      "decisions": [
+        {
+          "condition": "nominal",
+          "current": 8,
+          "proposed": 12,
+          "action": "SCALE_UP",
+          "reasons": [
+            "observed_headroom"
+          ]
+        },
+        {
+          "condition": "reduced",
+          "current": 12,
+          "proposed": 8,
+          "action": "SCALE_DOWN",
+          "reasons": [
+            "observed_constraint_violation"
+          ]
+        },
+        {
+          "condition": "restored",
+          "current": 8,
+          "proposed": 8,
+          "action": "HOLD",
+          "reasons": [
+            "cooldown"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": "C3",
+      "topology": "support-api",
+      "block": 1,
+      "metrics": {
+        "schema_version": "1.0",
+        "windows": 3,
+        "measured_windows": 3,
+        "successful_work": 125,
+        "throughput_per_s": 64.1025641025641,
+        "slo_evaluable_windows": 3,
+        "violation_windows": 1,
+        "violation_window_seconds": 0.65,
+        "predicted_passes_evaluable": 0,
+        "false_safe": 0,
+        "false_safe_rate": null,
+        "decisions": 3,
+        "abstentions": 0,
+        "decision_coverage": 1.0,
+        "scale_actions": 1,
+        "applied_scale_actions": 1,
+        "reversals": 0,
+        "observed_action_reversals": 0,
+        "recovery_seconds": [
+          1.696426833
+        ],
+        "average_concurrency": 6.666666666666667,
+        "peak_concurrency": 8,
+        "forecast_queries": 4,
+        "forecast_seconds": 0.056740416010143235,
+        "decision_seconds": 0.058470958028919995,
+        "throughput_regret": null,
+        "unnecessary_scale_down": null
+      },
+      "decisions": [
+        {
+          "condition": "nominal",
+          "current": 8,
+          "proposed": 8,
+          "action": "HOLD",
+          "reasons": [
+            "best_eligible_candidate"
+          ]
+        },
+        {
+          "condition": "reduced",
+          "current": 8,
+          "proposed": 4,
+          "action": "SCALE_DOWN",
+          "reasons": [
+            "observed_constraint_violation"
+          ]
+        },
+        {
+          "condition": "restored",
+          "current": 4,
+          "proposed": 4,
+          "action": "HOLD",
+          "reasons": [
+            "cooldown"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": "C4",
+      "topology": "support-api",
+      "block": 1,
+      "metrics": {
+        "schema_version": "1.0",
+        "windows": 3,
+        "measured_windows": 3,
+        "successful_work": 126,
+        "throughput_per_s": 64.61538461538461,
+        "slo_evaluable_windows": 3,
+        "violation_windows": 1,
+        "violation_window_seconds": 0.65,
+        "predicted_passes_evaluable": 0,
+        "false_safe": 0,
+        "false_safe_rate": null,
+        "decisions": 3,
+        "abstentions": 0,
+        "decision_coverage": 1.0,
+        "scale_actions": 1,
+        "applied_scale_actions": 1,
+        "reversals": 0,
+        "observed_action_reversals": 0,
+        "recovery_seconds": [
+          1.6986795
+        ],
+        "average_concurrency": 6.666666666666667,
+        "peak_concurrency": 8,
+        "forecast_queries": 4,
+        "forecast_seconds": 0.38178558298386633,
+        "decision_seconds": 0.385972291987855,
+        "throughput_regret": null,
+        "unnecessary_scale_down": null
+      },
+      "decisions": [
+        {
+          "condition": "nominal",
+          "current": 8,
+          "proposed": 8,
+          "action": "HOLD",
+          "reasons": [
+            "best_eligible_candidate"
+          ]
+        },
+        {
+          "condition": "reduced",
+          "current": 8,
+          "proposed": 4,
+          "action": "SCALE_DOWN",
+          "reasons": [
+            "observed_constraint_violation"
+          ]
+        },
+        {
+          "condition": "restored",
+          "current": 4,
+          "proposed": 4,
+          "action": "HOLD",
+          "reasons": [
+            "cooldown"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": "C5",
+      "topology": "support-api",
+      "block": 1,
+      "metrics": {
+        "schema_version": "1.0",
+        "windows": 3,
+        "measured_windows": 3,
+        "successful_work": 127,
+        "throughput_per_s": 65.12820512820512,
+        "slo_evaluable_windows": 3,
+        "violation_windows": 1,
+        "violation_window_seconds": 0.65,
+        "predicted_passes_evaluable": 0,
+        "false_safe": 0,
+        "false_safe_rate": null,
+        "decisions": 3,
+        "abstentions": 1,
+        "decision_coverage": 0.6666666666666666,
+        "scale_actions": 1,
+        "applied_scale_actions": 1,
+        "reversals": 0,
+        "observed_action_reversals": 0,
+        "recovery_seconds": [
+          1.675169125
+        ],
+        "average_concurrency": 6.666666666666667,
+        "peak_concurrency": 8,
+        "forecast_queries": 0,
+        "forecast_seconds": 0.0,
+        "decision_seconds": 0.0006586669769603759,
+        "throughput_regret": null,
+        "unnecessary_scale_down": null
+      },
+      "decisions": [
+        {
+          "condition": "nominal",
+          "current": 8,
+          "proposed": null,
+          "action": "ABSTAIN",
+          "reasons": [
+            "insufficient_consistent_observed_headroom"
+          ]
+        },
+        {
+          "condition": "reduced",
+          "current": 8,
+          "proposed": 4,
+          "action": "SCALE_DOWN",
+          "reasons": [
+            "observed_constraint_violation"
+          ]
+        },
+        {
+          "condition": "restored",
+          "current": 4,
+          "proposed": 4,
+          "action": "HOLD",
+          "reasons": [
+            "cooldown"
+          ]
+        }
+      ]
+    }
+  ]
+}

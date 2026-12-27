@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "version": "pilot-invoice-v2",
+  "status": "draft",
+  "implementation_revision": "141a9e70f205dca5971f770dfe6d040fe66061f4",
+  "topologies": [
+    {"identity": "erp", "digest": "629c242b43d329a8767b5bb8de31fc2c2af502128ff87f4e19e166580ef70943"},
+    {"identity": "inference", "digest": "b767dc12ad66ecb4d59b9574f728355e206bf4ff1082b44712879f751cfbafc0"},
+    {"identity": "shared", "digest": "2a62b5273484b7a12d78c04200bda680f5c41508ebe10c869486ea2e84686752"}
+  ],
+  "design": {
+    "calibration_batches": 3,
+    "reference_repetitions": 3,
+    "operating_points": [2, 4, 6, 8, 10],
+    "calibration_concurrency": 1,
+    "calibration_sizes": [5, 10, 25]
+  },
+  "measurement": {
+    "duration_s": 5,
+    "warmup_s": 0,
+    "drain_s": 1,
+    "attempt_deadline_ms": 1000,
+    "setup_allowance_s": 1,
+    "hard_wall_s": 12,
+    "lag_review_ms": 50
+  },
+  "slo": {
+    "percentile": 95,
+    "latency_ms": 250,
+    "workflow_failure": 0.01,
+    "attempt_timeout": 0.01,
+    "admission_rejection": 0,
+    "min_terminals": 50,
+    "required_reference_repetitions": 3,
+    "max_simulated_violation_fraction": 0.1,
+    "min_b4_repetitions": 10
+  },
+  "acceptance": {
+    "min_matched_fraction": 0.8,
+    "min_relative_mae_reduction": 0.1,
+    "min_reference_points_per_topology": 4,
+    "min_topologies_with_gain": 2,
+    "min_resolved_passes": 6,
+    "min_resolved_failures": 6,
+    "min_evaluable_predicted_passes": 6,
+    "max_false_safe": 0,
+    "min_decision_coverage": 0.8
+  },
+  "budget": {
+    "max_reference_runs": 90,
+    "max_predictions": 1200,
+    "max_collection_s": 900,
+    "max_compressed_bytes": 1000000000,
+    "fixture_bytes_per_run": 8000000,
+    "prediction_bytes_per_query": 200000,
+    "report_bytes": 50000000,
+    "max_events_per_realization": 30000,
+    "max_offers_per_realization": 1500,
+    "max_total_events": 100000000,
+    "max_total_offers": 5000000
+  },
+  "seed_root": 6142027,
+  "monte_carlo_repetitions": 10,
+  "outstanding_approvals": ["design", "measurement", "information", "slo", "acceptance", "operations"]
+}

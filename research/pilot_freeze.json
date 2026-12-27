@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "protocol_digest": "6ef65fa3832d3ddc147b78cb1f05ffb9df79f90001b708588ebc4ab6f2055fe3",
+  "implementation_revision": "141a9e70f205dca5971f770dfe6d040fe66061f4",
+  "approval_record": "owner-chat-six-gates-2026-12-25",
+  "benchmark_manifest_digest": "ebe732b3a8f04f3e40439020212a3c6e9aa5449e4e9098c7d2dee30b81cabb95",
+  "analysis_revision": "fce25a42230fac961e178ecaef9b71a84920e6db",
+  "approved": [
+    "design",
+    "measurement",
+    "information",
+    "slo",
+    "acceptance",
+    "operations"
+  ]
+}

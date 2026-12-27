@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "seed": 41,
+  "workflow": {
+    "workflow_id": "invoice",
+    "version": "v1",
+    "entry_node": "auth",
+    "nodes": [
+      {
+        "node_id": "auth",
+        "kind": "tool",
+        "service": "auth",
+        "depends_on": []
+      },
+      {
+        "node_id": "docs",
+        "kind": "tool",
+        "service": "docs",
+        "depends_on": [
+          "auth"
+        ]
+      },
+      {
+        "node_id": "erp",
+        "retry": {"max_retries": 2, "backoff_ms": 5},
+        "kind": "tool",
+        "service": "erp",
+        "depends_on": [
+          "auth"
+        ]
+      },
+      {
+        "node_id": "db",
+        "kind": "tool",
+        "service": "db",
+        "depends_on": [
+          "erp"
+        ]
+      },
+      {
+        "node_id": "crm",
+        "kind": "tool",
+        "service": "crm",
+        "depends_on": [
+          "auth"
+        ]
+      },
+      {
+        "node_id": "receipt",
+        "kind": "tool",
+        "service": "api",
+        "branch_rule": "missing_receipt",
+        "depends_on": ["docs"]
+      },
+      {
+        "node_id": "api",
+        "kind": "tool",
+        "service": "api",
+        "depends_on": [
+          "receipt",
+          "crm",
+          "db"
+        ]
+      },
+      {
+        "node_id": "llm",
+        "kind": "llm",
+        "service": "llm",
+        "depends_on": [
+          "api",
+          "docs"
+        ]
+      },
+      {
+        "node_id": "verify",
+        "kind": "verify",
+        "depends_on": [
+          "llm"
+        ]
+      }
+    ],
+    "quality_checks": [
+      "invoice-source-match"
+    ]
+  },
+  "simulation": {
+    "backend_id": "inference",
+    "services": [
+      {
+        "service_id": "auth",
+        "worker_count": 8,
+        "service_time_ms": 10
+      },
+      {
+        "service_id": "docs",
+        "worker_count": 8,
+        "service_time_ms": 10
+      },
+      {
+        "service_id": "erp",
+        "worker_count": 8,
+        "service_time_ms": 10
+      },
+      {
+        "service_id": "db",
+        "worker_count": 8,
+        "service_time_ms": 10
+      },
+      {
+        "service_id": "crm",
+        "worker_count": 8,
+        "service_time_ms": 10
+      },
+      {
+        "service_id": "api",
+        "worker_count": 8,
+        "service_time_ms": 10
+      },
+      {
+        "service_id": "llm",
+        "worker_count": 1,
+        "service_time_ms": 10
+      }
+    ],
+    "limits": {
+      "max_agents": 32,
+      "max_requests": 64
+    }
+  },
+  "slo": {
+    "latency_limit_ms": 250,
+    "error_rate_limit": 0.01,
+    "quality_floor": 0.95
+  }
+}

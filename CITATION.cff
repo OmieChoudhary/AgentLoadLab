@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this software when using AgentLoadLab and cite individual study reports for empirical findings."
+type: software
+title: AgentLoadLab
+authors:
+  - family-names: Choudhary
+    given-names: Om
+version: 0.1.0
+repository-code: https://github.com/OmieChoudhary/AgentLoadLab
+license: Apache-2.0

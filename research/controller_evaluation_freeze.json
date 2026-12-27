@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "protocol_digest": "e74f92e81e556dbd755697a2aa1c8de57acf4073ea43187c1e760fb76e32f2eb",
+  "implementation_revision": "c30a6825ccd98ae52263f2bdc5490ca68b8bb458",
+  "approval_record": "owner-chat-controller-local-regime-shift-v1-approved",
+  "benchmark_manifest_digest": "030e4b0f4082af99550833bb249a748a32c2248dac51da993b78ea06e8493855",
+  "analysis_revision": "c30a6825ccd98ae52263f2bdc5490ca68b8bb458",
+  "approved": [
+    "design",
+    "measurement",
+    "information",
+    "slo",
+    "acceptance",
+    "operations"
+  ]
+}

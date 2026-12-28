@@ -4,7 +4,7 @@
 | --- | --- |
 | First launch | [README](../README.md), [Dashboard](DASHBOARD.md) |
 | Commands and examples | [Prediction CLI](PREDICTION_CLI.md), [Executable examples](../examples/) |
-| Workloads | [Configuration guide](WORKLOAD_CONFIGURATION.md), [Specifications](WORKLOAD_SPECIFICATIONS.md), [Schemas](DATA_SCHEMAS.md), [Bundled configurations](../configs/) |
+| Workloads | [Shared-resource contention](SHARED_RESOURCE_CONTENTION.md), [Configuration guide](WORKLOAD_CONFIGURATION.md), [Specifications](WORKLOAD_SPECIFICATIONS.md), [Schemas](DATA_SCHEMAS.md), [Bundled configurations](../configs/) |
 | Forecasting | [Analytical methods](ANALYTICAL_ESTIMATORS.md), [Replay](TRACE_REPLAY.md), [Stochastic prediction](STOCHASTIC_PREDICTION.md), [Prediction contracts](PREDICTION_CONTRACTS.md) |
 | Evidence and uncertainty | [Calibration datasets](CALIBRATION_DATASETS.md), [Evidence qualification](EVIDENCE_AND_DECISION_QUALIFICATION.md), [Observability](OBSERVABILITY_AND_IDENTIFIABILITY.md), [Bootstrap sensitivity](UNCERTAINTY.md), [Structural scenarios](STRUCTURAL_UNCERTAINTY.md) |
 | Scaling advice | [Scaling Advisor](SCALING_ADVISOR.md), [Controller design](SCALING_CONTROLLER.md) |

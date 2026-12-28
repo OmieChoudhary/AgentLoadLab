@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 release candidate
+## v0.1.0
 
 - Local HTTP fixtures and deterministic virtual-time workflows for invoice
   processing, Customer Support RAG and Software Engineering.
@@ -12,5 +12,5 @@
   inspection, scaling advice, benchmarks and artifact validation.
 - Four separate compact study records, including the invoice operational
   **NO-GO** and documented tail-latency underprediction.
-- Release documentation, local install instructions, and draft GitHub
+- Release documentation, local install instructions, and GitHub
   quality checks and community templates.

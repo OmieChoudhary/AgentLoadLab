@@ -1,22 +1,23 @@
 # AgentLoadLab
 
-**Forecast how your AI agents scale before you deploy them.**
+**Forecast throughput and latency for AI agent workflows.**
 
-AgentLoadLab is a local performance forecasting and simulation toolkit for AI
-agent workflows. Compare throughput, latency and resource contention across
-concurrency levels, infrastructure assumptions and scaling policies.
+More concurrent agents can make workflows wait on the same inference worker,
+tool, or API. AgentLoadLab is an experimental research toolkit for local
+performance forecasting and simulation. Change a worker count in the
+dashboard, compare throughput and tail latency, and inspect the assumptions
+behind the forecast before running a full load test.
 
-![Actual dashboard demonstration showing an invoice inference worker change and the resulting conditional throughput and P95 forecasts](docs/images/dashboard-demo.gif)
+In independent synthetic localhost tests, resource-aware replay had lower
+throughput error than linear extrapolation on the tested grids. The invoice
+operational SLO evaluation returned **NO-GO**.
 
-[Static overview](docs/images/dashboard-overview.png) · [Dashboard guide](docs/DASHBOARD.md) · [Research results](docs/RESEARCH.md)
+[Quick start](#quick-start) · [Dashboard guide](docs/DASHBOARD.md) · [Research and evidence](docs/RESEARCH.md) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 
 Use Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/)
-and a browser. The v0.1.0 candidate was verified on Apple Silicon macOS with
-Chrome. Node.js is needed only to develop the frontend.
-
-From a terminal, clone the repository and launch the dashboard.
+and a browser. Node.js is only needed for frontend development.
 
 ```sh
 git clone https://github.com/OmieChoudhary/AgentLoadLab.git
@@ -25,17 +26,13 @@ uv sync --locked
 uv run agentloadlab dashboard
 ```
 
-From an existing checkout, run the last two commands. The dashboard opens on
-loopback with examples ready to explore. Use Ctrl+C in the terminal to stop
-it. The bundled examples need no API keys, historical run directories or
-external inference. After installing dependencies, it also runs offline.
-
-```sh
-uv run --offline agentloadlab predict list
-uv run --offline bash examples/prediction_quickstart.sh
-```
+The dashboard opens on loopback with bundled examples. Use Ctrl+C to stop it.
+After installing dependencies, the examples run offline without API keys or
+historical run directories.
 
 ## Explore a capacity change
+
+![Dashboard demo showing how raising inference workers from one to three changes the conditional throughput and P95 forecasts](docs/images/dashboard-demo.gif)
 
 Choose **Invoice processing → Inference bottleneck**, open **Scale
 Playground**, and select **8 agents**. Choose the **Llm** service, change its
@@ -44,21 +41,31 @@ controlled replay predicts throughput rising from **96 to 155 workflows/s**
 and P95 falling from **80 to 50 ms**. These are conditional forecasts for a
 synthetic workload. You can reset the scenario or export the baseline,
 modified forecast and settings as JSON.
-[Scenario screenshot](docs/images/dashboard-scenario.png)
+[Static overview](docs/images/dashboard-overview.png) · [Scenario screenshot](docs/images/dashboard-scenario.png)
 
 The dashboard also includes Customer Support RAG and Software Engineering.
 Inspect the workflow graph and resource declarations, compare discrete
 operating points, or use the Scaling Advisor to examine proposed actions,
-constraints and abstentions. The advisor is experimental and has no
-infrastructure actuation. The inspector validates supported AgentLoadLab
-JSON artifacts. See the supported schemas before preparing your evidence.
+constraints and abstentions. The experimental advisor never changes
+infrastructure.
+
+**Forecast inputs in v0.1.0** — Interactive forecasts use bundled synthetic
+calibration data. Resource-aware forecasts require explicit infrastructure
+declarations, which the examples supply. The inspector validates supported
+AgentLoadLab JSON artifacts. General-purpose ingestion of third-party
+traces is unsupported in this release.
+
+**Future direction** — Vendor-neutral trace ingestion would let developers
+bring observations from their own applications into local forecasts.
 [Dashboard and import formats](docs/DASHBOARD.md) · [Scaling Advisor](docs/SCALING_ADVISOR.md)
 
 ## What the studies found
 
 Each row is a separately designed experiment. Figures are mean absolute
 throughput error in workflows/s on synthetic workloads measured on localhost.
-B3 and B4 received controlled resource declarations.
+B0 extrapolates from observed throughput. B3 and B4 also received controlled
+resource declarations. Comparisons with B0 therefore reflect both the
+forecasting method and the information available to it.
 
 | Study | B0 linear | B3 replay | B4 stochastic |
 | --- | ---: | ---: | ---: |
@@ -71,7 +78,9 @@ B3 and B4 received controlled resource declarations.
   three invoice topologies.
 - In the generalization study, B3 reduced matched throughput MAE by 92.8%
   relative to B0. B3 and B4 underestimated P95 in 71/72 and 69/72 matched
-  comparisons, respectively.
+  comparisons, respectively. Summed estimator computation on that study was
+  3.48 s for B3 and 70.09 s for B4. This comparison applies to the tested
+  grid, host, and simulation settings.
 - In the independent controller evaluation, fixed concurrency delivered
   the most work. B3 and B4 advice achieved similar throughput to reactive
   control, each with eight versus ten violating windows out of 24 and
@@ -79,10 +88,11 @@ B3 and B4 received controlled resource declarations.
   actions across the 24 paired decisions.
   [Controller evaluation](research/CONTROLLER_EVALUATION_RESULTS.md)
 
-These studies establish conditional forecasting utility on the tested
-synthetic grids. Sparse traces may leave routes or resources unidentified.
-Tail bias limits operational advice. Production reliability, predictive
-interval coverage and autonomous scaling safety remain unestablished.
+The results support conditional throughput forecasting on the tested grids.
+In the generalization study’s black-box B4 arm, all sparse-trace cases
+abstained because the paths were incomplete. Tail bias limits operational
+advice. Production capacity accuracy, predictive interval coverage and
+autonomous scaling safety remain unestablished.
 [Evidence and reproduction guide](docs/RESEARCH.md)
 
 ## How it fits together
@@ -95,10 +105,17 @@ Independent loopback measurements are assessed separately. The dashboard
 uses the same Python engine as the CLI.
 [Architecture and documentation index](docs/INDEX.md)
 
+To try forecasting from the checkout without the dashboard:
+
+```sh
+uv run --offline agentloadlab predict list
+uv run --offline bash examples/prediction_quickstart.sh
+```
+
 ## Contributing and citing
 
 See the [contribution guide](CONTRIBUTING.md), [maintenance priorities](ROADMAP.md)
-and [v0.1.0 candidate changelog](CHANGELOG.md). Use [CITATION.cff](CITATION.cff)
+and [v0.1.0 changelog](CHANGELOG.md). Use [CITATION.cff](CITATION.cff)
 to cite the software and the relevant individual report for empirical claims.
 Project-owned source code is licensed under [Apache-2.0](LICENSE). Bundled
 components retain their upstream licenses and notices.

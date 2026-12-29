@@ -12,7 +12,7 @@ In independent synthetic localhost tests, resource-aware replay had lower
 throughput error than linear extrapolation on the tested grids. The invoice
 operational SLO evaluation returned **NO-GO**.
 
-[Quick start](#quick-start) · [Dashboard guide](docs/DASHBOARD.md) · [Research and evidence](docs/RESEARCH.md) · [Contribute](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Demo (1:25)](#explore-a-capacity-change) · [Dashboard guide](docs/DASHBOARD.md) · [Research and evidence](docs/RESEARCH.md) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -32,7 +32,12 @@ historical run directories.
 
 ## Explore a capacity change
 
-![Dashboard demo showing how raising inference workers from one to three changes the conditional throughput and P95 forecasts](docs/images/dashboard-demo.gif)
+**[Watch the 85-second demo](https://github.com/OmieChoudhary/AgentLoadLab/raw/refs/heads/main/docs/videos/AgentLoadLab-demo-captioned.mp4)** · Captioned MP4, 2.9 MB, no audio
+
+See how eight agents share one inference worker. Then follow a separate
+localhost test where both models missed the first latency violation.
+
+[![Dashboard demo showing how raising inference workers from one to three changes the conditional throughput and P95 forecasts](docs/images/dashboard-demo.gif)](https://github.com/OmieChoudhary/AgentLoadLab/raw/refs/heads/main/docs/videos/AgentLoadLab-demo-captioned.mp4)
 
 Choose **Invoice processing → Inference bottleneck**, open **Scale
 Playground**, and select **8 agents**. Choose the **Llm** service, change its

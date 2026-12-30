@@ -69,7 +69,14 @@ jobs:
         with:
           name: scaleahead-static
           path: frontend/dist
-      - run: npm install --no-save --no-audit --no-fund wrangler@4.177.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          path: toolchain
+          sparse-checkout: .github/wrangler
+          sparse-checkout-cone-mode: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: toolchain/.github/wrangler
       - name: Reject superseded main commits
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,5 +88,5 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || exit 1
-          ./node_modules/.bin/wrangler pages deploy frontend/dist \
+          ./toolchain/.github/wrangler/node_modules/.bin/wrangler pages deploy frontend/dist \
             --project-name=scaleahead-ai --branch=main --commit-hash="$GITHUB_SHA"

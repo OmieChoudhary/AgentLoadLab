@@ -66,7 +66,7 @@ test('complete grid with explicit B3 settings and only the registered worker ove
   ])
 })
 
-test('comparison, metric switches, keyboard graph, copy and refresh', async ({ page, context }) => {
+test('comparison, metric switches, keyboard graph, copy and refresh', async ({ page, context, baseURL }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   const requests: string[] = []
   page.on('request', (r) => requests.push(r.url()))
@@ -87,7 +87,7 @@ test('comparison, metric switches, keyboard graph, copy and refresh', async ({ p
   await page.getByRole('button', { name: 'Share scenario' }).click()
   await expect(page.getByText('Copied')).toBeVisible()
   const link = await page.evaluate(() => navigator.clipboard.readText())
-  expect(link).toContain('?topology=invoice-inference&agents=32&workers=6#playground')
+  expect(link).toBe(baseURL + '?topology=invoice-inference&agents=32&workers=6#playground')
   await page.goto(link)
   await page.reload()
   await expect(page.locator('.bar')).toBeInViewport()

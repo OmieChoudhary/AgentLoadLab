@@ -32,7 +32,7 @@ Each topology varies one service at 1, 2, 3, 4, 6 or 8 workers across 2, 4, 6, 8
 
 The [provider](../frontend/src/site/provider.ts) loads a versioned matrix and validates scenario links such as `/AgentLoadLab/?topology=invoice-inference&agents=8&workers=3#playground`. Hash links need no server routing rules. The captioned video loads on demand.
 
-Only the contents of `frontend/dist/` are intended for the GitHub Pages project path `/AgentLoadLab/`. Both that directory and `frontend/site/generated/` are disposable build outputs. These commands do not deploy anything.
+Publish only `frontend/dist/`. GitHub Pages at `/AgentLoadLab/` is the default. See [Cloudflare deployment](CLOUDFLARE_DEPLOYMENT.md) for root hosting, indexing and cutover. Both that directory and `frontend/site/generated/` are disposable build outputs. These commands do not deploy anything.
 
 ## Customer and research inquiries
 
@@ -44,7 +44,7 @@ VITE_FORMSPREE_FORM_ID=mjyrzvlr
 
 For Pages, use **Settings → Secrets and variables → Actions → Variables → New repository variable**. Set the same name and value before the next authorized build. The workflow passes it to Vite at build time. Never put credentials or a destination mailbox in a Vite variable. If the ID is missing or differs from the [approved ID](../frontend/src/site/inquiry.ts), the site shows Om’s GitHub profile and disables online inquiries. Changing the destination requires reviewing the approved ID in source too.
 
-Open [Contact](http://127.0.0.1:4173/AgentLoadLab/#contact) or [a pilot inquiry](http://127.0.0.1:4173/AgentLoadLab/?inquiry=pilot#contact). Relative links also work with a root Vite base (`--base /`). Topic links accept `capacity`, `regression`, `infrastructure`, `pilot`, `research`, `media`, `speaking`, `investment`, `open-source` and `other`. Scenario settings survive contact navigation. Never put form contents in a link.
+Open [Contact](http://127.0.0.1:4173/AgentLoadLab/#contact) or [a pilot inquiry](http://127.0.0.1:4173/AgentLoadLab/?inquiry=pilot#contact). Relative links also work with a root Vite base (`SITE_TARGET=cloudflare`). Topic links accept `capacity`, `regression`, `infrastructure`, `pilot`, `research`, `media`, `speaking`, `investment`, `open-source` and `other`. Scenario settings survive contact navigation. Never put form contents in a link.
 
 ### Submission and privacy
 
@@ -58,4 +58,4 @@ Run `CONTACT_REVIEW=1 npm run test:public` from frontend with the approved ID to
 
 Only for a separately authorized live check, open the pilot link, use a controlled reply address and a synthetic message, and press **Send inquiry** once. Check acceptance on the page, then separately verify the submission in Formspree and the notification subject and Reply-To in the recipient inbox. Provider acceptance alone cannot confirm inbox delivery.
 
-The canonical page and sitemap cover the single project URL. Hash destinations and forecast parameters share that canonical URL. A project subdirectory cannot set the host’s root robots.txt.
+The canonical page and sitemap cover the selected canonical URL. Hash destinations and forecast parameters share that canonical URL. A project subdirectory cannot set the host’s root robots.txt.

@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test'
+import { deployment } from './deployment'
 
-const baseURL = 'http://127.0.0.1:4180/AgentLoadLab/'
+const baseURL = 'http://127.0.0.1:4180' + deployment().base
 const browser = process.env.AGENTLOADLAB_BROWSER || 'chrome'
 export default defineConfig({
   testDir: './public-tests',

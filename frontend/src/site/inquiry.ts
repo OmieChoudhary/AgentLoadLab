@@ -26,7 +26,7 @@ export async function sendInquiry(endpoint: string, data: FormData): Promise<str
   const topic = topics.get(String(data.get('inquiry')))
   if (!topic || data.get('_gotcha')) return 'Please check your form details before sending.'
   data.set('inquiry', topic)
-  data.set('subject', 'AgentLoadLab | ' + topic)
+  data.set('subject', 'ScaleAhead AI | ' + topic)
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 15000)

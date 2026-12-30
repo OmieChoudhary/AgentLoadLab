@@ -124,7 +124,7 @@ test.describe('configured form', () => {
           ...personal,
           'name="_gotcha"',
           'name="email"',
-          'AgentLoadLab | Design partnership or pilot',
+          'ScaleAhead AI | Design partnership or pilot',
         ])
           expect(payload.includes(value)).toBe(true)
         await gate

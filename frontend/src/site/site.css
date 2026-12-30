@@ -1,6 +1,6 @@
 :root {
-  --blue: #2059e8;
-  --text: #101f39;
+  --blue: #0038f3;
+  --text: #01092a;
   --muted: #53647f;
   --line: #dce4ef;
   --axis: #869bb7;
@@ -115,12 +115,20 @@ summary {
 .nav {
   height: 70px;
 }
-.brand {
-  font-size: 22px;
-  letter-spacing: -0.9px;
-  color: inherit;
-  font-weight: 750;
-  gap: 9px;
+.brand img,
+.brandRow img {
+  display: block;
+  width: 200px;
+  height: auto;
+}
+.brandRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  font-size: 14px;
 }
 nav {
   gap: clamp(16px, 2.4vw, 36px);
@@ -705,13 +713,8 @@ footer strong {
     height: 58px;
     gap: 8px;
   }
-  .brand {
-    font-size: 18px;
-    gap: 6px;
-  }
   .brand img {
-    width: 29px;
-    height: 29px;
+    width: min(43vw, 184px);
   }
   .pilot svg {
     display: none;
@@ -834,8 +837,8 @@ html {
   clip-path: inset(50%);
 }
 .nav .pilot {
-  background: #10213e;
-  border-color: #10213e;
+  background: var(--text);
+  border-color: var(--text);
   color: white;
   padding: 11px 16px;
 }
@@ -1486,8 +1489,12 @@ footer p {
     font-size: 11px;
   }
 }
+@media (max-width: 359px) {
+  .brand img {
+    width: 42px;
+  }
+}
 @media (max-width: 370px) {
-  .brand img,
   .previewHead span {
     display: none;
   }

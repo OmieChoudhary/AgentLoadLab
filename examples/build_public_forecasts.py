@@ -6,6 +6,7 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from agentloadlab import __version__
 from agentloadlab.dashboard import (
@@ -169,11 +170,38 @@ def main():
         ROOT / "LICENSE",
         ROOT / "NOTICE",
         DATA / "THIRD_PARTY_LICENSES.txt",
-        ROOT / "frontend/public/mark.svg",
         ROOT / "docs/videos/AgentLoadLab-demo-captioned.mp4",
         ROOT / "docs/images/dashboard-scenario.png",
     ]:
         shutil.copyfile(path, assets / path.name)
+    brand = ROOT / "frontend/site/brand"
+    # Keep the original public favicon URL working for cached pages.
+    shutil.copyfile(brand / "favicon.svg", assets / "mark.svg")
+    public_assets = {
+        "scaleahead-ai.svg",
+        "favicon.svg",
+        "favicon.png",
+        "apple-touch-icon.png",
+        "social-preview.png",
+    }
+    kit_assets = public_assets | {
+        "README.txt",
+        "linkedin-company.png",
+        "scaleahead-ai.png",
+        "scaleahead-ai-dark.svg",
+        "scaleahead-ai-dark.png",
+        "scaleahead-ai-white.svg",
+        "scaleahead-ai-white.png",
+        "brain.svg",
+        "brain.png",
+        "brain-white.svg",
+        "brain-white.png",
+    }
+    with ZipFile(assets / "scaleahead-ai-brand-kit.zip", "w", ZIP_DEFLATED) as kit:
+        for name in sorted(kit_assets):
+            kit.write(brand / name, name)
+            if name in public_assets:
+                shutil.copyfile(brand / name, assets / name)
     payload = canonical(data)
     temporary = OUTPUT / "forecasts.tmp"
     temporary.write_bytes(payload)

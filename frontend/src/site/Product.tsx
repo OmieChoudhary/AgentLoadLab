@@ -231,7 +231,7 @@ export function Partners() {
           <div>
             <p>
               We’re looking for engineering teams building AI agents, retrieval systems and enterprise
-              automation platforms to help evaluate AgentLoadLab against real-world workloads.
+              automation platforms to help evaluate ScaleAhead AI against real-world workloads.
             </p>
             <ul>
               <li>Map your architecture, performance questions and deployment constraints.</li>
@@ -266,7 +266,8 @@ export function Partners() {
         <div>
           <h3>Can we spot the limits of an agent workflow before deploying it at scale?</h3>
           <p>
-            That question led Om to build AgentLoadLab. His background spans AI engineering, enterprise AI
+            That question led Om to build AgentLoadLab, the open-source engine behind ScaleAhead AI.
+            His background spans AI engineering, enterprise AI
             applications, distributed systems, GPU computing, performance engineering and scientific
             simulation.
           </p>

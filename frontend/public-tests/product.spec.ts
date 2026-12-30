@@ -99,3 +99,25 @@ test('mobile workflow supports overview, readable steps and retry inspection', a
   await expect(page.locator('aside')).toContainText('backoff')
   await expect(page.locator('.picked')).toBeInViewport()
 })
+
+test('ScaleAhead branding, compact icon and open-source attribution', async ({ page }) => {
+  await page.goto('./')
+  await expect(page).toHaveTitle(/ScaleAhead AI/)
+  await expect(page.locator('#documentation h2')).toContainText('AgentLoadLab')
+  await expect(page.locator('footer img')).toHaveAttribute('alt', 'ScaleAhead AI')
+  for (const width of [1440, 1024, 961, 820, 390, 360, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    const file = width < 360 ? 'favicon.svg' : 'scaleahead-ai.svg'
+    await expect
+      .poll(() =>
+        page.locator('header img').evaluate((img: HTMLImageElement) =>
+          img.complete && img.naturalWidth > 0 ? img.currentSrc.split('/').pop() : '',
+        ),
+      )
+      .toBe(file)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+  const download = page.waitForEvent('download')
+  await page.locator('footer a[download]').click()
+  expect((await download).suggestedFilename()).toBe('scaleahead-ai-brand-kit.zip')
+})

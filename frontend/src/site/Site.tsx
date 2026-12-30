@@ -24,6 +24,15 @@ cd AgentLoadLab
 uv sync --locked
 uv run agentloadlab dashboard`
 
+function Brand() {
+  return (
+    <picture className="brand">
+      <source media="(max-width: 359px)" srcSet={base + 'favicon.svg'} />
+      <img src={base + 'scaleahead-ai.svg'} width="200" height="37" alt="ScaleAhead AI" />
+    </picture>
+  )
+}
+
 function Header() {
   const [open, setOpen] = useState(false)
   return (
@@ -39,9 +48,8 @@ function Header() {
       }}
     >
       <div className="wrap nav">
-        <a href="#" onClick={() => setOpen(false)} className="brand">
-          <img src={base + 'mark.svg'} width="35" height="35" alt="" />
-          AgentLoadLab
+        <a href="#" onClick={() => setOpen(false)} aria-label="ScaleAhead AI home">
+          <Brand />
         </a>
         <button
           className="mobile"
@@ -319,7 +327,7 @@ function Site({ matrix }: { matrix: Matrix }) {
           </div>
           <div className="proof">
             <a href={repo}>
-              <Github size={18} /> Open source <ArrowUpRight size={15} />
+              <Github size={18} /> AgentLoadLab · Open-source engine <ArrowUpRight size={15} />
             </a>
             <span>
               <Check /> No installation for the browser demo
@@ -366,7 +374,7 @@ function Site({ matrix }: { matrix: Matrix }) {
           <Evidence study={matrix.research} />
           <section id="documentation">
             <div className="kicker">Open source · Apache-2.0</div>
-            <h2>Explore the engine behind the forecasts.</h2>
+            <h2>AgentLoadLab powers ScaleAhead AI.</h2>
             <p>
               Explore all five estimators and custom settings with Git, Python 3.12 and uv. Rebuild
               summaries from published data or contribute examples and tests. Re-scoring historical results
@@ -399,8 +407,14 @@ function Site({ matrix }: { matrix: Matrix }) {
         </div>
       </main>
       <footer className="wrap">
+        <div className="brandRow">
+          <a href="#" aria-label="ScaleAhead AI home">
+            <img src={base + 'scaleahead-ai.svg'} width="200" height="37" alt="ScaleAhead AI" />
+          </a>
+          <a href={base + 'scaleahead-ai-brand-kit.zip'} download>Download brand kit (ZIP)</a>
+        </div>
         <FooterLinks />
-        <p>Open-source research toolkit · Recruiting exploratory design partners</p>
+        <p>ScaleAhead AI uses AgentLoadLab, an open-source research toolkit.</p>
         <div className="links">
           <strong>AgentLoadLab v{matrix.engine}</strong>
           <a href={base + 'LICENSE'}>Apache 2.0</a>

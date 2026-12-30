@@ -2,6 +2,10 @@
 
 **Forecast throughput and latency for AI agent workflows.**
 
+**[Try AgentLoadLab in your browser](https://omiechoudhary.github.io/AgentLoadLab/#playground)** · [Watch the 85-second demonstration](https://omiechoudhary.github.io/AgentLoadLab/#demo) · [Explore the research on GitHub](https://github.com/OmieChoudhary/AgentLoadLab/blob/main/docs/RESEARCH.md)
+
+The browser playground compares precomputed forecasts from synthetic workflows. No installation or API key is required.
+
 More concurrent agents can make workflows wait on the same inference worker,
 tool, or API. AgentLoadLab is an experimental research toolkit for local
 performance forecasting and simulation. Change a worker count in the
@@ -12,7 +16,7 @@ In independent synthetic localhost tests, resource-aware replay had lower
 throughput error than linear extrapolation on the tested grids. The invoice
 operational SLO evaluation returned **NO-GO**.
 
-[Quick start](#quick-start) · [Demo (1:25)](#explore-a-capacity-change) · [Dashboard guide](docs/DASHBOARD.md) · [Research and evidence](docs/RESEARCH.md) · [Contribute](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Worked example](#explore-a-capacity-change) · [Dashboard guide](docs/DASHBOARD.md) · [Research findings](https://omiechoudhary.github.io/AgentLoadLab/#research) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 

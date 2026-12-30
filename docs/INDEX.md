@@ -2,7 +2,7 @@
 
 | Topic | Start here |
 | --- | --- |
-| First launch | [README](../README.md), [Dashboard](DASHBOARD.md) |
+| First launch | [README](../README.md), [Dashboard](DASHBOARD.md), [Static playground](PUBLIC_WEBSITE.md) |
 | Commands and examples | [Prediction CLI](PREDICTION_CLI.md), [Executable examples](../examples/) |
 | Workloads | [Configuration guide](WORKLOAD_CONFIGURATION.md), [Specifications](WORKLOAD_SPECIFICATIONS.md), [Schemas](DATA_SCHEMAS.md), [Bundled configurations](../configs/) |
 | Forecasting | [Analytical methods](ANALYTICAL_ESTIMATORS.md), [Replay](TRACE_REPLAY.md), [Stochastic prediction](STOCHASTIC_PREDICTION.md), [Prediction contracts](PREDICTION_CONTRACTS.md) |

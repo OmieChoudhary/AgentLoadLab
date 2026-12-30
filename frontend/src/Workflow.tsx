@@ -4,7 +4,7 @@ import { fmt, title, type Demo, type Point } from './model'
 import { Panel, Tag } from './ui'
 
 const width = 118, stride = 141, height = 45
-export function Graph({ demo, selected, onSelect, compact = false }: { demo: Demo; selected: string; onSelect: (id: string) => void; compact?: boolean }) {
+export function Graph({ demo, selected, onSelect, compact = false }: { demo: Pick<Demo, 'configuration'>; selected: string; onSelect: (id: string) => void; compact?: boolean }) {
   const marker = useId().replaceAll(':', '')
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })

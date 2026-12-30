@@ -1,0 +1,62 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'OmieChoudhary/AgentLoadLab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.12'
+          version: '0.11.26'
+      - run: uv sync --locked
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+        working-directory: frontend
+      - name: Build and verify the static playground
+        working-directory: frontend
+        run: npm run test:public
+        env:
+          AGENTLOADLAB_BROWSER: chrome
+      - name: Verify forecast and media integrity
+        run: |
+          echo '1581daf5180f4e883e5d2f04a4eebf14e2324a886b7ed28918dad940a35da282  frontend/site/generated/forecasts.json' | sha256sum --check
+          cmp frontend/site/generated/forecasts.json frontend/dist/assets/forecasts-*.json
+          cmp docs/videos/AgentLoadLab-demo-captioned.mp4 frontend/dist/AgentLoadLab-demo-captioned.mp4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

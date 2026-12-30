@@ -1,0 +1,35 @@
+# Static playground
+
+The public site lets visitors compare conditional forecasts from synthetic workflows. Python runs at build time. Browser controls select published points locally. The [full dashboard](DASHBOARD.md) remains available for custom runs.
+
+## Run from source
+
+Use Python 3.12, uv and Node.js 24. From the checkout root, install the locked dependencies once.
+
+```sh
+uv sync --locked
+cd frontend
+npm ci
+```
+
+Run the following commands from `frontend/`.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev:public` | Generate data and start [the development site](http://127.0.0.1:5173/AgentLoadLab/) |
+| `npm run generate:public` | Regenerate the data and copy media and notices only |
+| `npm run build:public` | Regenerate, type-check and build the static site |
+| `npm run preview:public` | Serve the build at [the preview URL](http://127.0.0.1:4173/AgentLoadLab/) |
+| `npm run test:public` | Rebuild and test the production site in Chrome on port 4180 |
+
+Use the URL printed by Vite if a port is occupied. Stop a server with Control-C. For Playwright-managed Chromium, run `npm exec -- playwright install chromium` once and use `AGENTLOADLAB_BROWSER=default npm run test:public`.
+
+## Data and hosting
+
+[The generator](../examples/build_public_forecasts.py) uses the existing dashboard forecast function with controlled B3 replay, 25 simulated calibration workflows, declared timing and seed 9017. It checks each baseline against the bundled catalog and prints the result counts and data SHA-256. The build includes a separate projection of the published studies.
+
+Each topology varies one service at 1, 2, 3, 4, 6 or 8 workers across 2, 4, 6, 8, 12, 16, 24 and 32 concurrent agents. Other declarations stay fixed. A guard can withhold a forecast even at a selectable point. The chart leaves gaps and the table shows a dash. Connecting lines supply no additional estimates. The playground’s illustrative 180 ms objective is independent of the registered 250 ms invoice follow-up threshold.
+
+The [provider](../frontend/src/site/provider.ts) loads a versioned matrix and validates scenario links such as `/AgentLoadLab/?topology=invoice-inference&agents=8&workers=3#playground`. Hash links need no server routing rules. The captioned video loads on demand.
+
+Only the contents of `frontend/dist/` are intended for the GitHub Pages project path `/AgentLoadLab/`. Both that directory and `frontend/site/generated/` are disposable build outputs. These commands do not deploy anything.

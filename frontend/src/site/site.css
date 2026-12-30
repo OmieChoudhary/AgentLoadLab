@@ -1359,6 +1359,9 @@ footer p {
   .readout strong {
     font-size: 23px;
   }
+  .preview svg text {
+    font-size: 16px;
+  }
   .previewKey {
     gap: 10px;
     font-size: 12px;
@@ -1481,9 +1484,6 @@ footer p {
   }
   .readout {
     font-size: 11px;
-  }
-  .preview svg text {
-    font-size: 15px;
   }
 }
 @media (max-width: 370px) {

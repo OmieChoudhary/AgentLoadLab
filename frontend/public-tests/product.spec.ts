@@ -36,7 +36,9 @@ test('navigation, shared hero state, supported examples and history', async ({ p
   await page.locator('.watch').click()
   await expect(page.locator('.poster')).toBeInViewport()
   await expect(page.locator('video')).toHaveCount(0)
-  await page.locator('.intro a[href="?inquiry=pilot#contact"]').click()
+  await page.locator('.intro a[href="#design-partners"]').click()
+  await expect(page.locator('#design-partners')).toBeInViewport()
+  await page.locator('#design-partners .primary').click()
   await expect(page.locator('#contact')).toBeInViewport()
   expect(errors).toEqual([])
 })
@@ -47,7 +49,7 @@ test('production excludes test addresses', () => {
   }
 })
 
-test('narrow layouts and keyboard menu', async ({ page }) => {
+test('narrow layouts and keyboard menu', async ({ page, browserName }) => {
   for (const [width, height] of [
     [1440, 900],
     [1280, 800],
@@ -60,7 +62,9 @@ test('narrow layouts and keyboard menu', async ({ page }) => {
     await expect(page.locator('.preview')).toBeInViewport()
     if (width <= 820) {
       await page.locator('.mobile').press('Enter')
-      await page.keyboard.press('Tab')
+      // macOS WebKit uses Option-Tab to include links in keyboard navigation.
+      const includeLinks = browserName === 'webkit' && process.platform === 'darwin'
+      await page.keyboard.press(includeLinks ? 'Alt+Tab' : 'Tab')
       await expect(page.locator('nav a').first()).toBeFocused()
       await page.keyboard.press('Escape')
       await expect(page.locator('.mobile')).toBeFocused()

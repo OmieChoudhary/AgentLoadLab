@@ -173,7 +173,7 @@ function Evidence({ study }: { study: Matrix['research'] }) {
   return (
     <section id="research">
       <div className="kicker">Research</div>
-      <h2>We test our predictions against independent measurements.</h2>
+      <h2>We compare forecasts with separate localhost measurements.</h2>
       <p>
         Toolkit coverage across three workflow families and seven infrastructure topologies includes 336
         precomputed points. 333 have numerical forecasts and three are withheld.
@@ -231,7 +231,10 @@ function Evidence({ study }: { study: Matrix['research'] }) {
             </a>
             <p>{s.design}</p>
             {s.document === 'GENERALIZATION_RESULTS' && (
-              <p>In this study, B4 used about 20× the forecast computation of B3 (70.09 s versus 3.48 s).</p>
+              <p>
+                In this study, controlled B4 took about 20× as long as controlled B3 across serial
+                forecast queries (70.09 s versus 3.48 s).
+              </p>
             )}
           </article>
         ))}
@@ -292,21 +295,21 @@ function Site({ matrix }: { matrix: Matrix }) {
         <div className="hero">
           <div className="wrap">
             <div className="intro">
-              <div className="kicker">AI agent performance engineering</div>
+              <div className="kicker">For AI platform and infrastructure teams</div>
               <h1>
                 Your AI agent works.
                 <br />
                 <span>Will it work at scale?</span>
               </h1>
               <p>
-                Explore where your AI agents could slow down, how infrastructure changes affect performance,
-                and what to test before your next deployment.
+                Forecast throughput and P95 latency for synthetic agent workflows. Choose which worker counts
+                to validate in your next load test.
               </p>
               <div className="actions">
                 <a className="primary" href="#playground">
                   Try the interactive playground <ArrowRight />
                 </a>
-                <a href="?inquiry=pilot#contact">Discuss a pilot</a>
+                <a href="#design-partners">How pilots work</a>
               </div>
               <a className="watch" href="#demo">
                 <Play size={15} fill="currentColor" /> Watch demo · 1:25
@@ -365,9 +368,9 @@ function Site({ matrix }: { matrix: Matrix }) {
             <div className="kicker">Open source · Apache-2.0</div>
             <h2>Explore the engine behind the forecasts.</h2>
             <p>
-              Explore all five estimators and custom settings with Git, Python 3.12 and uv. Reproduce
-              published experiments or contribute workflow examples and tests. Bundled examples require no API
-              keys.
+              Explore all five estimators and custom settings with Git, Python 3.12 and uv. Rebuild
+              summaries from published data or contribute examples and tests. Re-scoring historical results
+              requires raw runs outside this checkout. Bundled examples require no API keys.
             </p>
             <div className="links">
               <a href={repo}>GitHub repository ↗</a>

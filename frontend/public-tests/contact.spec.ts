@@ -25,6 +25,45 @@ test('build configuration controls availability', async ({ page }) => {
 test.describe('configured form', () => {
   test.skip(!enabled, 'No approved form ID in this build')
 
+  for (const path of ['playground', 'regression', 'media', 'mobile']) {
+    test(path + ' journey to a confirmed inquiry', async ({ page }) => {
+      let count = 0
+      await page.route(endpoint, (route) => {
+        count++
+        return route.fulfill({ json: { ok: true } })
+      })
+      const mobile = path === 'mobile'
+      if (mobile) await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(path === 'media' ? './?inquiry=media#contact' : './')
+      if (path === 'regression' || mobile) {
+        if (mobile) await page.locator('.mobile').click()
+        await page.locator('nav a[href="#product"]').click()
+        await expect(page.locator('.pillars')).toContainText('Planned')
+      }
+      if (path === 'regression') {
+        await page.locator('.pillars a[href="#design-partners"]').click()
+        await expect(page.locator('#design-partners')).toBeInViewport()
+        await page.locator('#design-partners a[href="?inquiry=regression#contact"]').click()
+      } else if (path === 'media') {
+        await expect(page.locator('#contact-title')).toContainText('Media')
+      } else {
+        await page.locator(mobile ? '.pillars a[href="#playground"]' : '.intro .primary').click()
+        const choices = page.locator('.choices')
+        await choices.first().getByText('16', { exact: true }).click()
+        await choices.last().getByText('4', { exact: true }).click()
+        await expect(page.locator('.metrics')).toContainText('306')
+        await page.locator('.pilot').click()
+      }
+      const topic = path === 'regression' || path === 'media' ? path : 'pilot'
+      await expect(page.locator('#contact-inquiry')).toHaveValue(topic)
+      await fill(page)
+      expect(count).toBe(0)
+      await page.getByText('Send inquiry').click()
+      await expect(page.locator('#contact')).toContainText('Thank you')
+      expect(count).toBe(1)
+    })
+  }
+
   test('contextual links keep scenario and unsent text', async ({ page }) => {
     await page.goto('./?topology=invoice-erp&agents=8&workers=3&inquiry=unknown#contact')
     const select = page.locator('#contact-inquiry')

@@ -94,8 +94,8 @@ export function Product({ matrix }: { matrix: Matrix }) {
                 'Test performance regressions',
                 'Planned · Seeking design partners',
                 'Help define how teams could compare workflow revisions and flag latency regressions before release.',
-                'Discuss a regression-testing pilot',
-                '?inquiry=regression#contact',
+                'How design partnerships work',
+                '#design-partners',
               ],
               [
                 Server,
@@ -116,6 +116,9 @@ export function Product({ matrix }: { matrix: Matrix }) {
             </div>
           ))}
         </div>
+        <p>
+          The playground uses precomputed forecasts. AgentLoadLab can’t import arbitrary production traces.
+        </p>
       </section>
     </>
   )
@@ -239,11 +242,13 @@ export function Partners() {
           <div>
             <h3>An early-stage research and product collaboration</h3>
             <p>
-              We agree on commercial pilot scope individually. Performance improvements aren’t guaranteed.
-              Initial conversations require no production credentials.
+              A pilot could use the open-source toolkit to compare two worker counts against your latency
+              target and produce a load-test plan. We agree on commercial terms and scope individually.
+              No production credentials are needed for a first conversation. Results aren’t guaranteed.
             </p>
             <div className="partnerLinks">
               <a className="primary" href="?inquiry=pilot#contact">Become a design partner</a>
+              <a href="?inquiry=regression#contact">Discuss a regression-testing pilot →</a>
               <a href="?inquiry=capacity#contact">Discuss your workload →</a>
             </div>
           </div>

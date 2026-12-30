@@ -6,7 +6,10 @@ export const test = base.extend({
     let blocked = 0
     await context.route('**/*', (route) => {
       const request = route.request()
-      if (request.url().startsWith(baseURL!) && request.method() === 'GET') return route.continue()
+      // WebKit probes local blob URLs when starting the captioned video.
+      const localBlob = request.url().startsWith('blob:' + new URL(baseURL!).origin + '/')
+      if (request.method() === 'GET' && (request.url().startsWith(baseURL!) || localBlob))
+        return route.continue()
       blocked++
       return route.abort()
     })

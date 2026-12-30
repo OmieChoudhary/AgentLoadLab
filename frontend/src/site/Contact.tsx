@@ -9,7 +9,7 @@ const fields = [
   ['email', 'Email address', 254],
   ['organization', 'Company or organization', 150],
   ['inquiry', 'What brings you here?', 0],
-  ['message', 'Tell me about your project', 3000],
+  ['message', 'Your message', 3000],
 ] as const
 
 export function Contact() {
@@ -82,7 +82,7 @@ export function Contact() {
       data.set(key, value)
       if (!value || (key === 'inquiry' && !topics.has(value))) {
         if (key === 'inquiry') invalid[key] = 'Choose a topic.'
-        else if (key === 'message') invalid[key] = 'Enter a project description.'
+        else if (key === 'message') invalid[key] = 'Enter a message.'
         else if (key !== 'organization') invalid[key] = label + ' is required.'
       } else if (limit && value.length > limit) invalid[key] = 'Use at most ' + limit + ' characters.'
       else if (key === 'email' && !(form.elements.namedItem(key) as HTMLInputElement).validity.valid)
@@ -104,16 +104,19 @@ export function Contact() {
     else setSent(true)
   }
 
+  const invitation = topic === 'media' || topic === 'speaking'
   return (
     <section id="contact" className="split" tabIndex={-1} aria-labelledby="contact-title">
       <div>
         <div className="kicker">Contact</div>
-        <h2 id="contact-title">Let's talk about your AI workload.</h2>
+        <h2 id="contact-title">
+          {invitation ? 'Media and speaking inquiries' : "Let's talk about your AI workload."}
+        </h2>
         <p>
-          Building AI agents, investigating performance bottlenecks, or interested in collaborating on
-          research?
+          {invitation
+            ? 'Tell me about your audience, topic and deadline.'
+            : 'What are you building, and which performance question would you like to investigate?'}
         </p>
-        <p>Tell me what you're working on.</p>
         <strong>Om Choudhary, PhD</strong> · Founder
         <div className="links">
           <a href={profile}>GitHub ↗</a>
@@ -184,7 +187,11 @@ export function Contact() {
                         {...props}
                         maxLength={limit}
                         rows={4}
-                        placeholder="What are you building, and what would you like to investigate?"
+                        placeholder={
+                          invitation
+                            ? 'Include any proposed dates or deadlines.'
+                            : 'Describe your workload or question.'
+                        }
                       />
                     ) : (
                       <input

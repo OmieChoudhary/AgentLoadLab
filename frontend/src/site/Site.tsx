@@ -15,6 +15,7 @@ import {
 import { Preview } from './Preview'
 import { Product, Decisions, Partners, Resources, FooterLinks, docs, repo } from './Product'
 import { Playground } from './Playground'
+import { Contact } from './Contact'
 import './site.css'
 
 const base = import.meta.env.BASE_URL
@@ -65,7 +66,7 @@ function Header() {
             </a>
           ))}
         </nav>
-        <a className="primary pilot" href="#design-partners" onClick={() => setOpen(false)}>
+        <a className="primary pilot" href="?inquiry=pilot#contact" onClick={() => setOpen(false)}>
           Discuss a Pilot <ArrowUpRight size={16} />
         </a>
       </div>
@@ -305,7 +306,7 @@ function Site({ matrix }: { matrix: Matrix }) {
                 <a className="primary" href="#playground">
                   Try the interactive playground <ArrowRight />
                 </a>
-                <a href="#design-partners">Discuss a pilot</a>
+                <a href="?inquiry=pilot#contact">Discuss a pilot</a>
               </div>
               <a className="watch" href="#demo">
                 <Play size={15} fill="currentColor" /> Watch demo · 1:25
@@ -391,6 +392,7 @@ function Site({ matrix }: { matrix: Matrix }) {
             </div>
           </section>
           <Partners />
+          <Contact />
         </div>
       </main>
       <footer className="wrap">

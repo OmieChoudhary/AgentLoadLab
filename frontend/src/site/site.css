@@ -358,7 +358,7 @@ small {
   background: #d8f6e9;
 }
 .worse,
-[role='status'] {
+.results [role='status'] {
   color: #ac3027;
   background: #fff0ed;
 }
@@ -1199,27 +1199,93 @@ article {
 #design-partners ul {
   padding-left: 18px;
 }
-#contact .actions {
+.partnerLinks {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
 }
-#contact button {
-  padding: 12px;
+#contact {
+  padding-block: clamp(28px, 4vw, 60px);
+  row-gap: 28px;
 }
-.draft {
-  padding-top: 24px;
+#contact .links {
+  margin-top: 12px;
 }
-textarea {
-  display: block;
-  background: #203452;
-  color: white;
-  width: 100%;
-  height: 130px;
-  font: inherit;
+.inquiry {
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--field);
+  font-size: 14px;
+}
+.inquiry fieldset {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.inquiry fieldset > div {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+@media (min-width: 1100px) {
+  .inquiry fieldset > div:nth-of-type(-n+2) {
+    grid-column: auto;
+  }
+}
+.inquiry legend,
+.inquiry label span,
+#contact #privacy {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.inquiry legend {
   margin-bottom: 14px;
-  padding: 12px;
 }
-#contact summary {
-  color: white;
+.inquiry :is(input:not([hidden]), select, textarea) {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 1px solid #8294af;
+  border-radius: 7px;
+  color: var(--text);
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 16px;
+  margin: 5px 0 0;
+  padding: 10px;
+  min-height: 44px;
+  resize: vertical;
+}
+.inquiry textarea::placeholder {
+  color: var(--muted);
+}
+.inquiry :is(input, select, textarea)[aria-invalid=true] {
+  border-color: #af2437;
+}
+.inquiry small,
+.inquiry [role=alert]:not(:empty) {
+  display: block;
+  color: #a31730;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.inquiry [role=status] h3 {
+  color: var(--teal);
+}
+.inquiry button {
+  margin-top: 18px;
+  padding: 13px 20px;
+}
+.inquiry button:disabled {
+  background: #485f8f;
+  cursor: wait;
+}
+#contact #privacy {
+  margin: 16px 0 0;
 }
 #about {
   border-top: none;

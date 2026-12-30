@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './safe-test'
 import { readFileSync, readdirSync } from 'node:fs'
 
 test('navigation, shared hero state, supported examples and history', async ({ page }) => {
@@ -36,42 +36,15 @@ test('navigation, shared hero state, supported examples and history', async ({ p
   await page.locator('.watch').click()
   await expect(page.locator('.poster')).toBeInViewport()
   await expect(page.locator('video')).toHaveCount(0)
-  await page.locator('.intro a[href="#design-partners"]').click()
+  await page.locator('.intro a[href="?inquiry=pilot#contact"]').click()
   await expect(page.locator('#contact')).toBeInViewport()
   expect(errors).toEqual([])
 })
 
-test('production pilot drafts stay local and exclude test addresses', async ({ page, context, baseURL }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  const unexpected: string[] = []
-  page.on('request', (r) => {
-    if (!r.url().startsWith(baseURL!) || r.method() !== 'GET' || r.url().includes('/api/'))
-      unexpected.push(r.url())
-  })
+test('production excludes test addresses', () => {
   for (const file of readdirSync('dist/assets').filter((f) => f.endsWith('.js'))) {
     expect(readFileSync('dist/assets/' + file, 'utf8').includes('test-only@example.com')).toBe(false)
   }
-  await page.goto('./')
-  await page.locator('.pilot').click()
-  await expect(page.locator('form')).toHaveCount(0)
-  for (const topic of ['Discuss your workload', 'Become a design partner']) {
-    await page.getByRole('button', { name: topic }).click()
-    await expect(page.locator('.draft')).toContainText(topic)
-    const mail = page.locator('a[href^="mailto:"]')
-    if (await mail.count()) {
-      const url = new URL((await mail.getAttribute('href'))!)
-      expect(url.pathname).not.toMatch(/example.com|noreply/i)
-      expect(url.searchParams.get('subject')).toContain(topic)
-      expect(url.searchParams.get('body')).toContain('approximate workload volume')
-    } else {
-      await expect(page.locator('.draft a')).toHaveAttribute('href', 'https://github.com/OmieChoudhary')
-      await page.getByText('Copy draft', { exact: true }).click()
-      await expect(page.getByText('Draft copied')).toBeVisible()
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(topic)
-    }
-  }
-  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0)
-  expect(unexpected).toEqual([])
 })
 
 test('narrow layouts and keyboard menu', async ({ page }) => {

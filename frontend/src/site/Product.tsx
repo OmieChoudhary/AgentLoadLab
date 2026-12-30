@@ -1,6 +1,4 @@
-import { useState } from 'react'
 import {
-  ArrowRight,
   ArrowUpRight,
   ChartNoAxesCombined,
   GitPullRequest,
@@ -97,7 +95,7 @@ export function Product({ matrix }: { matrix: Matrix }) {
                 'Planned · Seeking design partners',
                 'Help define how teams could compare workflow revisions and flag latency regressions before release.',
                 'Discuss a regression-testing pilot',
-                '#design-partners',
+                '?inquiry=regression#contact',
               ],
               [
                 Server,
@@ -195,14 +193,14 @@ export function Decisions() {
             'Regression testing',
             'Could a new workflow change introduce latency regressions?',
             'Discuss testing',
-            '#design-partners',
+            '?inquiry=regression#contact',
             'Planned',
           ],
           [
             'Infrastructure cost planning',
             'How might worker requirements affect operating expenses?',
             'Discuss costs',
-            '#design-partners',
+            '?inquiry=infrastructure#contact',
             'Exploratory',
           ],
         ].map(([title, body, label, url, status]) => (
@@ -217,98 +215,6 @@ export function Decisions() {
         ))}
       </section>
     </>
-  )
-}
-
-const destination = (import.meta.env.VITE_PUBLIC_CONTACT ?? '').trim()
-declare const __LOCAL_DEMO__: boolean
-const testOnly = __LOCAL_DEMO__ && !destination
-const address = testOnly ? 'test-only@example.com' : destination
-const draftBody = `What are you building?
-
-What performance problem are you experiencing?
-
-What is your approximate workload volume?
-
-What would you like to investigate?
-
-Please omit sensitive data, private traces, customer information and proprietary code.`
-
-function Contact() {
-  const [subject, setSubject] = useState('')
-  const [copied, setCopied] = useState(false)
-  const draft = 'AgentLoadLab — ' + subject
-  return (
-    <div id="contact">
-      <p>
-        Keep it high-level. Please omit sensitive data, private traces, customer information and proprietary
-        source code.
-      </p>
-      <p>Choose a topic to prepare a draft.</p>
-      <div className="actions">
-        {['Discuss your workload', 'Become a design partner'].map((s) => (
-          <button
-            aria-pressed={subject === s}
-            aria-controls="pilot-draft"
-            key={s}
-            onClick={() => {
-              setSubject(s)
-              setCopied(false)
-            }}
-          >
-            {s} <ArrowRight />
-          </button>
-        ))}
-      </div>
-      <div id="pilot-draft" aria-live="polite">
-        {subject && (
-          <div className="draft">
-            <h3>{draft}</h3>
-            <p>Optional prompts for your message. Nothing is sent automatically.</p>
-            {address ? (
-              <>
-                <a
-                  className="primary"
-                  href={`mailto:${address}?subject=${encodeURIComponent(draft)}&body=${encodeURIComponent(draftBody)}`}
-                >
-                  {testOnly ? 'Test only · Open example.com draft' : 'Open email draft'}
-                </a>
-                <details>
-                  <summary>Preview prompts</summary>
-                  <pre>{draftBody}</pre>
-                </details>
-              </>
-            ) : (
-              <>
-                <p>
-                  Pilot email is not configured. Copy the draft and check Om’s GitHub profile for public
-                  contact options. GitHub issues are public.
-                </p>
-                <textarea
-                  aria-label="Draft for manual copying"
-                  readOnly
-                  value={draft + '\n\n' + draftBody}
-                  onFocus={(e) => e.target.select()}
-                />
-                <button
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(draft + '\n\n' + draftBody)
-                      setCopied(true)
-                    } catch {
-                      document.querySelector<HTMLTextAreaElement>('#contact textarea')?.focus()
-                    }
-                  }}
-                >
-                  {copied ? 'Draft copied' : 'Copy draft'}
-                </button>{' '}
-                <a href={profile}>Om on GitHub ↗</a>
-              </>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
   )
 }
 
@@ -336,7 +242,10 @@ export function Partners() {
               We agree on commercial pilot scope individually. Performance improvements aren’t guaranteed.
               Initial conversations require no production credentials.
             </p>
-            <Contact />
+            <div className="partnerLinks">
+              <a className="primary" href="?inquiry=pilot#contact">Become a design partner</a>
+              <a href="?inquiry=capacity#contact">Discuss your workload →</a>
+            </div>
           </div>
         </div>
       </section>
@@ -386,6 +295,7 @@ export function FooterLinks() {
         Research: [
           ['Published studies', '#research'],
           ['Methodology', method],
+          ['Research collaboration', '?inquiry=research#contact'],
           ['Reproduction', reproduce],
         ],
         'Open source': [
@@ -398,7 +308,10 @@ export function FooterLinks() {
         Project: [
           ['About', '#about'],
           ['Design partners', '#design-partners'],
+          ['Media inquiry', '?inquiry=media#contact'],
+          ['Speaking opportunity', '?inquiry=speaking#contact'],
           ['Contact', '#contact'],
+          ['Inquiry privacy', '#privacy'],
         ],
       }).map(([name, links]) => (
         <div key={name}>

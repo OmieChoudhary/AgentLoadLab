@@ -33,3 +33,29 @@ Each topology varies one service at 1, 2, 3, 4, 6 or 8 workers across 2, 4, 6, 8
 The [provider](../frontend/src/site/provider.ts) loads a versioned matrix and validates scenario links such as `/AgentLoadLab/?topology=invoice-inference&agents=8&workers=3#playground`. Hash links need no server routing rules. The captioned video loads on demand.
 
 Only the contents of `frontend/dist/` are intended for the GitHub Pages project path `/AgentLoadLab/`. Both that directory and `frontend/site/generated/` are disposable build outputs. These commands do not deploy anything.
+
+## Customer and research inquiries
+
+The Vite root is `frontend/site/`. Set the following public value in its ignored `.env.local`, preserving any other settings. See [the example](../frontend/site/.env.example). Restart the development server or rebuild with `npm run build:public` and run `npm run preview:public`.
+
+```dotenv
+VITE_FORMSPREE_FORM_ID=mjyrzvlr
+```
+
+For Pages, use **Settings → Secrets and variables → Actions → Variables → New repository variable**. Set the same name and value before the next authorized build. The workflow passes it to Vite at build time. Never put credentials or a destination mailbox in a Vite variable. If the ID is missing or differs from the [approved ID](../frontend/src/site/inquiry.ts), the site shows Om’s GitHub profile and disables online inquiries. Changing the destination requires reviewing the approved ID in source too.
+
+Open [Contact](http://127.0.0.1:4173/AgentLoadLab/#contact) or [a pilot inquiry](http://127.0.0.1:4173/AgentLoadLab/?inquiry=pilot#contact). Relative links also work with a root Vite base (`--base /`). Topic links accept `capacity`, `regression`, `infrastructure`, `pilot`, `research`, `media`, `speaking`, `investment`, `open-source` and `other`. Scenario settings survive contact navigation. Never put form contents in a link.
+
+### Submission and privacy
+
+The form sends a [Formspree AJAX request](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/) with native fetch, FormData and an application/json Accept header. The [email field](https://help.formspree.io/articles/building-your-form/email-reply-to-address) supplies Reply-To. Formspree documents the [subject field](https://help.formspree.io/articles/building-your-form/email-subject-line/) on all plans. A fixed topic supplies both the subject and the structured inquiry field. The public endpoint can still receive direct requests outside the site.
+
+The page uses the [standard honeypot](https://help.formspree.io/articles/building-your-form/honeypot-spam-filtering), length checks and a single pending request. It does not persist or log entries. [Formspree processes submissions](https://formspree.io/legal/privacy-policy/) so Om can respond. Avoid sensitive information. A timeout after 15 seconds leaves delivery uncertain. The site keeps the fields on failure while the form is open and never retries automatically. Check the provider dashboard before resending an ambiguous request. [Rate limits](https://help.formspree.io/articles/form-and-project-settings/system-limits) and account allowances apply.
+
+### Verification
+
+Run `CONTACT_REVIEW=1 npm run test:public` from frontend with the approved ID to exercise the form and capture six states per viewport in ignored `runs/contact-review/`. Public browser tests intercept submissions and block unexpected network calls. Use `VITE_FORMSPREE_FORM_ID='' npm run test:public` to check the fallback, then rebuild with the approved ID.
+
+Only for a separately authorized live check, open the pilot link, use a controlled reply address and a synthetic message, and press **Send inquiry** once. Check acceptance on the page, then separately verify the submission in Formspree and the notification subject and Reply-To in the recipient inbox. Provider acceptance alone cannot confirm inbox delivery.
+
+The canonical page and sitemap cover the single project URL. Hash destinations and forecast parameters share that canonical URL. A project subdirectory cannot set the host’s root robots.txt.

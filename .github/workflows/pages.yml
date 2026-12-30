@@ -37,6 +37,7 @@ jobs:
         run: npm run test:public
         env:
           AGENTLOADLAB_BROWSER: chrome
+          VITE_FORMSPREE_FORM_ID: ${{ vars.VITE_FORMSPREE_FORM_ID }}
       - name: Verify forecast and media integrity
         run: |
           echo '1581daf5180f4e883e5d2f04a4eebf14e2324a886b7ed28918dad940a35da282  frontend/site/generated/forecasts.json' | sha256sum --check

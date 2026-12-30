@@ -33,3 +33,11 @@ Each topology varies one service at 1, 2, 3, 4, 6 or 8 workers across 2, 4, 6, 8
 The [provider](../frontend/src/site/provider.ts) loads a versioned matrix and validates scenario links such as `/AgentLoadLab/?topology=invoice-inference&agents=8&workers=3#playground`. Hash links need no server routing rules. The captioned video loads on demand.
 
 Only the contents of `frontend/dist/` are intended for the GitHub Pages project path `/AgentLoadLab/`. Both that directory and `frontend/site/generated/` are disposable build outputs. These commands do not deploy anything.
+
+## Design partner inquiries
+
+The site prepares a draft only when a visitor chooses a topic. It has no form service, tracking or browser storage. In development, an unset destination produces a clearly labeled test link to `test-only@example.com`. Inspect the link without sending mail.
+
+For real email inquiries, set **VITE_PUBLIC_CONTACT** to an explicitly approved, public business mailbox in the build environment before running `npm run build:public`. For a local build, Vite can read it from ignored `frontend/site/.env.local`. The value is public in the compiled client. Never use personal addresses or secrets. The build rejects example.com and noreply addresses. With the variable unset, production provides a copyable draft and the founder’s public GitHub profile. That fallback does not deliver inquiries. The Pages workflow currently supplies no mailbox.
+
+The canonical page and sitemap cover the single project URL. Hash destinations and forecast parameters share that canonical URL. A project subdirectory cannot set the host’s root robots.txt.
